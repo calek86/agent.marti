@@ -31,6 +31,25 @@ From inside Herdr, an agent can do the same job after reading `~/.config/herdr-a
 
 Switch windows later with `ctrl-shift-l`. Your other layouts stay where they are.
 
+## Back to the default
+
+Show Herdr's own window again:
+
+```sh
+herdr-app do layout.switch --name main
+```
+
+`ctrl-shift-l` still cycles through Agent Marti until the copied files are removed. This takes the skin out of the app and leaves every other layout alone:
+
+```sh
+rm -rf ~/.config/herdr-app/layouts/agent-marti.json \
+       ~/.config/herdr-app/layouts/agent-marti.svg \
+       ~/.config/herdr-app/mods/agent-marti \
+       ~/.config/herdr-app/backgrounds/marti-corpo.png
+```
+
+Neither command touches `~/.config/herdr`. The files in this repo stay, so `./install.sh` puts the skin back.
+
 ## Tabs
 
 - Click a tab to show it. Drag one onto another to reorder.
