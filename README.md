@@ -2,9 +2,9 @@
 
 ![Agent Marti layout preview](preview.png)
 
-A Herdr window for a desk that already has its own panes.
+A see-through Herdr window over a corridor portrait.
 
-Tabs sit in a glass bar across the top. The portrait stays behind that bar, in the gaps between panes, and through every pane: the shared pane frame is about 65% opaque and `terminal_opacity` is 0, so new tabs, lone panes, and theme-colored overlays use the same translucency. The active tab keeps the splits it already has: agent, hardware, processes, and a shell on the work tab, one pane on the others. Terminals stay dark enough that the text stays readable.
+Tabs sit in a glass bar across the top. The console pane is semi-transparent, so the portrait shows through it: the pane frame is about 65% opaque and `terminal_opacity` is 0. The active tab and the active pane get a red edge. Terminal text stays dark enough to read.
 
 This is a layout for the [Herdr app](https://herdr.dev). It does not change the terminal multiplexer in `~/.config/herdr`.
 
@@ -61,10 +61,8 @@ Neither command touches `~/.config/herdr`. The files in this repo stay, so `./in
 - A dot on a tab is the most urgent agent in it: gold while working, red when it needs you, green when it finished out of view.
 - A wheel or a sideways swipe on the bar moves between tabs.
 
-## The four panes
+## The pane
 
-The skin does not build the splits. Whatever the tab already arranged is what you see, with a dark frame and a red edge on the pane that has the keyboard. Hover the top of a pane for Herdr's pane header.
-
-On this desk the work tab is four panes: the agent on the top left, hardware on the top right, the shell on the bottom left, and processes on the bottom right. Other tabs stay as they are.
+The skin does not build splits. Each tab shows the pane it already has, as a semi-transparent console over the portrait, with a red edge on the pane that has the keyboard. Hover the top of the pane for Herdr's pane header.
 
 `RECIPE.md` is the brief another agent can rebuild the window from.
