@@ -1,6 +1,6 @@
 # Agent Marti
 
-![Agent Marti](docs/agent-marti-preview.png)
+![Agent Marti layout preview](preview.png)
 
 A Herdr window for a desk that already has its own panes.
 
