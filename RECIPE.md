@@ -2,6 +2,8 @@
 
 A dark desk window. Tabs are a glass bar. The corridor portrait shows behind the bar and between the panes. The active tab's own splits fill the rest of the window.
 
+![Agent Marti](preview.png)
+
 ## What you see
 
 Two bands, top to bottom, with no system title bar. macOS window buttons sit in the tab bar.
