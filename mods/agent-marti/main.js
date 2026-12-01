@@ -89,11 +89,11 @@ export default class AgentMarti extends View {
           this.scroll.scroll_to_item(active);
           cx.notify();
         }))
-        .bg(item.active ? "#161b24ee" : "#00000000")
+        .bg(item.active ? "#161b24a6" : "#00000000")
         .border(1)
         .border_color(item.active ? colors.accent : "#00000000")
         .text_color(item.active ? colors.foreground : colors.muted)
-        .hover((style) => style.bg(item.active ? "#161b24ee" : colors.hover))
+        .hover((style) => style.bg(item.active ? "#161b24a6" : colors.hover))
         .on_mouse_down("left", (event, cx) => {
           cx.stop_propagation();
           this.pressed = index;
