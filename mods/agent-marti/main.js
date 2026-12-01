@@ -1,6 +1,6 @@
 import { View, div, svg, image } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { spaces, panes, run, openOverlay, theme, window as herdrWindow, settings, props } from "herdr";
+import { spaces, panes, run, openOverlay, theme, window as herdrWindow, settings, props, home } from "herdr";
 
 const clean = (value) =>
   (value ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}]+/u, "").replace(/^\[ [!.] \] /, "").trim();
@@ -13,6 +13,76 @@ function label(tab, lead) {
   const path = /^[~/]|^[A-Za-z]:\\/.test((lead.title ?? "").replace(/^[^\p{L}\p{N}~/]+/u, ""));
   const telling = live && live !== lead.terminal && live !== program && !path && !live.includes("@") && live.toLowerCase() !== lead.program.key;
   return (tab.name === program || !tab.named) && telling ? live : base;
+}
+
+function folder(cwd) {
+  if (!cwd) return "";
+  const h = home();
+  return cwd === h ? "~" : cwd.startsWith(h + "/") ? "~" + cwd.slice(h.length) : cwd;
+}
+
+// Pane header for this layout's hover-revealed frames (one copy per pane).
+// The shipped `pane` header only adds its buttons after its own hover event
+// and runs them on a full click with the pane id from its last render. Over
+// this layout's see-through panes the header is drawn on top of the terminal
+// and hides when the pointer leaves, so the press also reached the terminal
+// under it and the click was often lost, or landed with a stale pane. Here the
+// buttons are always present while the frame shows the header, they act on
+// the press and stop it there, and they read the pane id when pressed.
+// Zoom is offered only when the tab has more than one pane: Herdr doesn't
+// zoom a tab's only pane.
+function paneButton(t, id, icon, tip, act) {
+  return div()
+    .id(id)
+    .p(3)
+    .rounded(4)
+    .flex_none()
+    .text_color(t.dim)
+    .hover((s) => s.bg(t.hover).text_color(t.foreground))
+    .tooltip(tip)
+    .on_mouse_down("left", (_e, cx) => {
+      cx.stop_propagation();
+      act();
+    })
+    .on_mouse_up("left", (_e, cx) => cx.stop_propagation())
+    .on_click((_e, cx) => cx.stop_propagation())
+    .child(svg(`mods/pane/${icon}.svg`).size(14));
+}
+
+function paneHeader() {
+  const t = theme();
+  const all = panes();
+  const p = all.find((item) => item.pane === props()?.pane);
+  if (!p) return div();
+  const target = () => props()?.pane ?? p.pane;
+  const name = p.name || ((p.program?.agent || p.program?.shell) && p.program.name) || p.title || p.program?.name || "shell";
+  const program = p.program;
+  const pic = program?.icon
+    ? (program.tint ? svg(program.icon).size(14).flex_none().text_color(t.dim) : image(program.icon).w(14).h(14).flex_none())
+    : null;
+  const split = all.filter((item) => item.tab === p.tab).length > 1;
+  const st = p.status;
+  return h_flex()
+    .id(`am-head-${p.pane}`)
+    .size_full()
+    .px(10)
+    .gap(8)
+    .items_center()
+    .bg(t.background)
+    .border_b(1)
+    .border_color(t.border)
+    .text_size(12)
+    .on_click(() => run("pane.focus", { pane: target() }))
+    .when(Boolean(pic), (el) => el.child(pic))
+    .child(div().flex_none().truncate().max_w(260).font_medium().text_color(t.foreground).child(name))
+    .child(div().flex_1().truncate().text_color(t.dim).child(folder(p.cwd)))
+    .when(st === "working", (el) => el.child(svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
+    .when(st === "blocked", (el) => el.child(div().flex_none().px(6).h(18).flex().items_center().rounded(5).bg(t.blocked + "26").text_size(10.5).font_semibold().text_color(t.blocked).child("Needs you")))
+    .when(st === "done", (el) => el.child(div().size(7).flex_none().rounded(4).bg(t.done)))
+    .child(paneButton(t, `am-r-${p.pane}`, "split-right", "Split right", () => run("pane.split", { direction: "right", pane: target() })))
+    .child(paneButton(t, `am-d-${p.pane}`, "split-down", "Split down", () => run("pane.split", { direction: "down", pane: target() })))
+    .when(split || p.zoomed, (el) => el.child(paneButton(t, `am-z-${p.pane}`, p.zoomed ? "unzoom" : "zoom", p.zoomed ? "Restore" : "Maximize", () => run("pane.zoom", { pane: target() }))))
+    .child(paneButton(t, `am-x-${p.pane}`, "close", "Close pane", () => run("pane.close", { pane: target() })));
 }
 
 export default class AgentMarti extends View {
@@ -59,6 +129,7 @@ export default class AgentMarti extends View {
   }
 
   render() {
+    if (props()?.pane) return paneHeader();
     if ((props()?.role ?? "tabs") !== "tabs") return div();
     const colors = theme();
     const space = spaces().find((item) => item.active);

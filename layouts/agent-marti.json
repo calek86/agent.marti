@@ -51,7 +51,7 @@
           "border": { "width": 1, "color": "#ffffff1f" },
           "focus": { "width": 1, "color": "#e24b3c" },
           "header": {
-            "content": { "mod": "pane" },
+            "content": { "mod": "agent-marti", "props": { "role": "pane" } },
             "height": 28,
             "position": "top",
             "reveal": "hover"
