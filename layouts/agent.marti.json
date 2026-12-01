@@ -1,0 +1,63 @@
+{
+  "id": "root",
+  "type": "column",
+  "title": "Agent Marti",
+  "titlebar": "none",
+  "traffic_lights": [18, 16],
+  "preview": "layouts/agent.marti.svg",
+  "theme": "ink",
+  "font": "JetBrains Mono",
+  "font_size": 14,
+  "ui_font": "Geist",
+  "terminal_opacity": 1,
+  "background": { "image": "backgrounds/marti-corpo.png", "fit": "cover" },
+  "colors": {
+    "accent": "#e24b3c",
+    "background": "#07090d",
+    "foreground": "#f7f4ef",
+    "muted": "#d5cfc6",
+    "dim": "#9a948c",
+    "chrome": "#07090d",
+    "surface": "#10141c",
+    "raised": "#161b24",
+    "hover": "#1e2530",
+    "border": "#ffffff24",
+    "working": "#f0c14a",
+    "blocked": "#ff5a4a",
+    "done": "#7dcea0",
+    "idle": "#8d98a8"
+  },
+  "children": [
+    {
+      "id": "tabs",
+      "type": "block",
+      "size": { "px": 48 },
+      "window_drag": true,
+      "background": "#07090cb3",
+      "content": { "mod": "agent.marti", "props": { "role": "tabs" } }
+    },
+    {
+      "id": "stage",
+      "type": "block",
+      "size": { "weight": 1 },
+      "padding": 12,
+      "background": { "image": "backgrounds/marti-corpo.png", "fit": "cover" },
+      "content": {
+        "tab": "active",
+        "pane": {
+          "gap": 10,
+          "lone": true,
+          "background": "#07090df2",
+          "border": { "width": 1, "color": "#ffffff1f" },
+          "focus": { "width": 1, "color": "#e24b3c" },
+          "header": {
+            "content": { "mod": "pane" },
+            "height": 28,
+            "position": "top",
+            "reveal": "hover"
+          }
+        }
+      }
+    }
+  ]
+}

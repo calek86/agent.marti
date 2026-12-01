@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Agent Marti",
+  "palette": [
+    {
+      "title": "New shell tab",
+      "command": "tab.new",
+      "args": {},
+      "words": "tab shell create",
+      "group": "Agent Marti"
+    }
+  ]
+}
