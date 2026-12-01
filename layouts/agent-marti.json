@@ -4,7 +4,7 @@
   "title": "Agent Marti",
   "titlebar": "none",
   "traffic_lights": [18, 16],
-  "preview": "layouts/agent.marti.svg",
+  "preview": "layouts/agent-marti.svg",
   "theme": "ink",
   "font": "JetBrains Mono",
   "font_size": 14,
@@ -34,7 +34,7 @@
       "size": { "px": 48 },
       "window_drag": true,
       "background": "#07090cb3",
-      "content": { "mod": "agent.marti", "props": { "role": "tabs" } }
+      "content": { "mod": "agent-marti", "props": { "role": "tabs" } }
     },
     {
       "id": "stage",

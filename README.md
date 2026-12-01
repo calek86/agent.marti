@@ -8,16 +8,24 @@ This is a layout for the [Herdr app](https://herdr.dev). It does not change the 
 
 ## Install
 
-You need the Herdr app and `git`.
+You need the [Herdr desktop app](https://herdr.dev) and `git`. The app command is `herdr-app`. If a shell says `command not found`, install the app and open a new terminal:
+
+```sh
+curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+```
+
+That installs `herdr-app` into `~/.local/bin`. It does not replace a `herdr` terminal multiplexer you already have.
 
 ```sh
 git clone https://github.com/calek86/agent.marti.git
 cd agent.marti
 ./install.sh
-herdr-app do layout.switch --name agent.marti
+herdr-app do layout.switch --name agent-marti
 ```
 
-`install.sh` copies the layout, the tab mod, and the portrait into `~/.config/herdr-app`. It leaves anything already there alone. `AGENT_MARTI_FORCE=1 ./install.sh` replaces those four paths.
+The layout file is `agent-marti`. Herdr skips a layout whose name contains a dot, so `agent.marti` never becomes the window. The title on the window is still Agent Marti.
+
+`install.sh` copies the layout, the tab mod, and the portrait into `~/.config/herdr-app`. It leaves anything already there alone. `AGENT_MARTI_FORCE=1 ./install.sh` replaces those four paths. Open Herdr before the switch command. With no window, `herdr-app do` reports that it cannot find one.
 
 From inside Herdr, an agent can do the same job after reading `~/.config/herdr-app/AGENTS.md`.
 

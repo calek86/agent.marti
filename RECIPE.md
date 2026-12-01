@@ -23,10 +23,10 @@ Terminal text is JetBrains Mono 14. The accent is `#e24b3c` on the ink theme. Te
 
 ## Built from
 
-- **The layout** (`layouts/agent.marti.json`): a root column, `titlebar: "none"`, `traffic_lights: [18, 16]`, theme `ink`, and the portrait at `backgrounds/marti-corpo.png` with `fit: "cover"` on the root and again on the stage. The tab block is 48px, `window_drag: true`, background `#07090cb3`. The stage has padding 12. Pane frames use a 10px gap, no corner radius, background `#07090df2`, and the shipped `pane` header on hover. `lone: true` frames a tab that has one pane too.
-- **One mod** (`mods/agent.marti/`), `place: "none"`, drawn where the layout sets `props.role` to `tabs`. It reads `spaces()`, `panes()`, `theme()`, `window()` and `settings()`.
+- **The layout** (`layouts/agent-marti.json`): a root column titled `Agent Marti`, `titlebar: "none"`, `traffic_lights: [18, 16]`, theme `ink`, and the portrait at `backgrounds/marti-corpo.png` with `fit: "cover"` on the root and again on the stage. The tab block is 48px, `window_drag: true`, background `#07090cb3`. The stage has padding 12. Pane frames use a 10px gap, no corner radius, background `#07090df2`, and the shipped `pane` header on hover. `lone: true` frames a tab that has one pane too.
+- **One mod** (`mods/agent-marti/`), `place: "none"`, drawn where the layout sets `props.role` to `tabs`. It reads `spaces()`, `panes()`, `theme()`, `window()` and `settings()`.
 - **Shipped parts:** `prompt` for rename, `new-menu` for the plus button, `menu` for the right-click, `pane` for the hover header.
-- **Art:** `backgrounds/marti-corpo.png`, the same corridor portrait used behind the terminal. `layouts/agent.marti.svg` is the settings preview.
+- **Art:** `backgrounds/marti-corpo.png`, the same corridor portrait used behind the terminal. `layouts/agent-marti.svg` is the settings preview.
 
 ## Watch out
 
@@ -34,3 +34,4 @@ Terminal text is JetBrains Mono 14. The accent is `#e24b3c` on the ink theme. Te
 - The portrait path is in the Herdr app home, not inside the mod. `install.sh` copies it to `backgrounds/marti-corpo.png`. A missing file leaves a blank background.
 - Do not install this over `~/.config/herdr`. That folder is the terminal multiplexer. This layout belongs in `~/.config/herdr-app`.
 - `install.sh` will not replace a file that is already there unless `AGENT_MARTI_FORCE=1`.
+- The layout name is `agent-marti`, with a hyphen. Herdr does not load `layouts/<name>.json` when `<name>` contains a dot, and `layout.switch` then stays on the previous layout while still returning ok. The git repo can keep the dotted name. The window title stays `Agent Marti`.
