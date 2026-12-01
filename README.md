@@ -63,6 +63,6 @@ Neither command touches `~/.config/herdr`. The files in this repo stay, so `./in
 
 ## The pane
 
-The skin does not build splits. Each tab shows the pane it already has, as a semi-transparent console over the portrait, with a red edge on the pane that has the keyboard. Hover the top of the pane for Herdr's pane header.
+Herdr supports splits, and the skin frames whatever panes a tab has. The preview shows one pane, as a semi-transparent console over the portrait, with a red edge on the pane that has the keyboard. Hover the top of the pane for Herdr's pane header.
 
 `RECIPE.md` is the brief another agent can rebuild the window from.
