@@ -1,5 +1,7 @@
 # Agent Marti
 
+![Agent Marti](docs/agent-marti-preview.png)
+
 A Herdr window for a desk that already has its own panes.
 
 Tabs sit in a glass bar across the top. The portrait stays behind that bar, in the gaps between panes, and through every pane: the shared pane frame is about 65% opaque and `terminal_opacity` is 0, so new tabs, lone panes, and theme-colored overlays use the same translucency. The active tab keeps the splits it already has: agent, hardware, processes, and a shell on the work tab, one pane on the others. Terminals stay dark enough that the text stays readable.
