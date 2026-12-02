@@ -1,6 +1,6 @@
 # Agent Marti
 
-![Agent Marti layout preview](preview.png)
+![Agent Marti layout preview with the macstat hardware and process panes](preview.png)
 
 A see-through Herdr window over a corridor portrait.
 
@@ -63,6 +63,6 @@ Neither command touches `~/.config/herdr`. The files in this repo stay, so `./in
 
 ## The pane
 
-Herdr supports splits, and the skin frames whatever panes a tab has. The preview shows one pane, as a semi-transparent console over the portrait, with a red edge on the pane that has the keyboard. Hover the top of the pane for Herdr's pane header.
+Herdr supports splits, and the skin frames whatever panes a tab has. The preview shows a split tab: a large console pane, a file listing below it, and a narrow column on the right running the `macstat.py` hardware view (system, weather, CPU, memory, disk, power, network and uptime) above its process table. `macstat.py` is an optional add-on in `optional/macstat/`, not installed by `install.sh`; `RECIPE.md` has the copy and run steps. Every pane is a semi-transparent console over the portrait, with a red edge on the pane that has the keyboard. Hover the top of the pane for Herdr's pane header.
 
 `RECIPE.md` is the brief another agent can rebuild the window from.
