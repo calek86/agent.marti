@@ -7,7 +7,7 @@
   "preview": "layouts/agent-marti.svg",
   "theme": "ink",
   "font": "JetBrains Mono",
-  "font_size": 14,
+  "font_size": 13,
   "ui_font": "Geist",
   "terminal_opacity": 0,
   "background": { "image": "backgrounds/marti-corpo.png", "fit": "cover" },
