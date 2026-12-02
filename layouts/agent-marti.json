@@ -41,7 +41,6 @@
       "type": "block",
       "size": { "weight": 1 },
       "padding": 12,
-      "background": { "image": "backgrounds/marti-corpo.png", "fit": "cover" },
       "content": {
         "tab": "active",
         "pane": {

@@ -25,7 +25,7 @@ Terminal text is JetBrains Mono 13. The accent is `#e24b3c` on the ink theme.
 
 ## Built from
 
-- **The layout** (`layouts/agent-marti.json`): a root column titled `Agent Marti`, `titlebar: "none"`, `traffic_lights: [18, 16]`, theme `ink`, and the portrait at `backgrounds/marti-corpo.png` with `fit: "cover"` on the root and again on the stage. The tab block is 48px, `window_drag: true`, background `#07090cb3`. The stage has padding 12. Root `terminal_opacity` is 0 so every terminal shows the pane frame behind its text. The pane frame has no corner radius, background `#07090da6`, and the shipped `pane` header on hover. `lone: true` frames a tab's lone pane with the same glass, and split panes get the same frame. Theme color overrides give `background`, `chrome`, `surface`, `raised`, and `hover` matching alpha.
+- **The layout** (`layouts/agent-marti.json`): a root column titled `Agent Marti`, `titlebar: "none"`, `traffic_lights: [18, 16]`, theme `ink`, and the portrait at `backgrounds/marti-corpo.png` with `fit: "cover"` on the root only. The stage has no background of its own, so one copy of the portrait runs unbroken behind the tab bar and the panes. The tab block is 48px, `window_drag: true`, background `#07090cb3`. The stage has padding 12. Root `terminal_opacity` is 0 so every terminal shows the pane frame behind its text. The pane frame has no corner radius, background `#07090da6`, and the shipped `pane` header on hover. `lone: true` frames a tab's lone pane with the same glass, and split panes get the same frame. Theme color overrides give `background`, `chrome`, `surface`, `raised`, and `hover` matching alpha.
 - **One mod** (`mods/agent-marti/`), `place: "none"`, drawn where the layout sets `props.role` to `tabs`. It reads `spaces()`, `panes()`, `theme()`, `window()` and `settings()`.
 - **Shipped parts:** `prompt` for rename, `new-menu` for the plus button, `menu` for the right-click, `pane` for the hover header.
 - **Art:** `backgrounds/marti-corpo.png`, the same corridor portrait used behind the terminal. `layouts/agent-marti.svg` is the settings preview.
@@ -42,6 +42,7 @@ Terminal text is JetBrains Mono 13. The accent is `#e24b3c` on the ink theme.
 ## Watch out
 
 - Rounded pane corners are off on purpose. Herdr only cuts those corners over an opaque stage, and an opaque stage would hide the portrait around the pane.
+- Put the portrait on the root only. A second `cover` background on the stage is scaled to the stage, not the window, so it sits 48px lower and larger than the root copy and the corridor and figure jump at the tab bar's bottom edge.
 - The portrait path is in the Herdr app home, not inside the mod. `install.sh` copies it to `backgrounds/marti-corpo.png`. A missing file leaves a blank background.
 - Do not install this over `~/.config/herdr`. That folder is the terminal multiplexer. This layout belongs in `~/.config/herdr-app`.
 - `install.sh` will not replace a file that is already there unless `AGENT_MARTI_FORCE=1`.
